@@ -70,7 +70,13 @@ print('Exercise 3:', apply_discount(100, 25))
 #
 # Define the function and then call it below.
 
-
+def convert_temperature(temp, unit):
+    if unit == 'C':
+        return (temp * 9/5) + 32
+    elif unit == 'F':
+        return (temp - 32) * 5/9
+    else:
+        raise ValueError("Unit must be 'C' or 'F'")
 
 print('Exercise 4: Convert 0°C to Fahrenheit:', convert_temperature(0, 'C'))
 print('Exercise 4: Convert 32°F to Celsius:', convert_temperature(32, 'F'))
@@ -88,7 +94,8 @@ print('Exercise 4: Convert 32°F to Celsius:', convert_temperature(32, 'F'))
 #
 # Define the function and then call it below.
 
-
+def sum_to(n):
+    return sum(range(1, n + 1))
 
 print('Exercise 5:', sum_to(6))
 
@@ -105,7 +112,8 @@ print('Exercise 5:', sum_to(6))
 #
 # Define your function and test it with different inputs.
 
-
+def largest(a, b, c):
+    return max(a, b, c)
 
 print('Exercise 6:', largest(1, 2, 3))
 
@@ -123,7 +131,8 @@ print('Exercise 6:', largest(1, 2, 3))
 #
 # Write your function and test its output below.
 
-
+def calculate_tip(bill_amount, tip_percent):
+    return bill_amount * tip_percent / 100
 
 print('Exercise 7:', calculate_tip(50, 20))
 
@@ -141,7 +150,11 @@ print('Exercise 7:', calculate_tip(50, 20))
 #
 # Define the function and call it with different sets of numbers to test.
 
-
+def product(*args):
+    result = 1
+    for num in args:
+        result *= num
+    return result
 
 print('Exercise 8:', product(2, 5, 5))
 
@@ -164,6 +177,18 @@ print('Exercise 8:', product(2, 5, 5))
 #
 # Define the function and then call it below.
 
-
+def basic_calculator(a, b, operation):
+    if operation == 'add':
+        return a + b
+    elif operation == 'subtract':
+        return a - b
+    elif operation == 'multiply':
+        return a * b
+    elif operation == 'divide':
+        if b == 0:
+            raise ValueError("Cannot divide by zero")
+        return a / b
+    else:
+        raise ValueError("Invalid operation")
 
 print('Exercise 9 Result:', basic_calculator(10, 5, "subtract"))
